@@ -7,7 +7,7 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'htt
 import {getFirestore,doc,onSnapshot,getDoc,runTransaction} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
 const app=initializeApp({apiKey:'AIzaSyD8Ov6YZYmbqo5W-0T-KBjtHn2_OnyfogE',authDomain:'smile-buffet.firebaseapp.com',projectId:'smile-buffet',storageBucket:'smile-buffet.firebasestorage.app',messagingSenderId:'207034820110',appId:'1:207034820110:web:75932ef76144bd1163fe5f'});
-const auth=getAuth(app),store=getFirestore(app),storage=getStorage(app),uid='tvqlbWa5clUFWGRuurCnz2lGiAs2';
+const auth=getAuth(app),store=getFirestore(app),storage=getStorage(app),uid='aK3oBnX793aqUkUwwPLEKGcbPfu1';
 const admin=()=>user?.uid===uid;
 let revision=0, watchId=0;
 function watch(){if(unsub)unsub();const d=page==='home'?today():date, token=++watchId;ready=false;loadError='';render();unsub=onSnapshot(doc(store,'menus',d),snap=>{if(token!==watchId)return;db[d]=snap.data()?.items||[];revision=snap.data()?.revision||0;ready=true;if(busy)return;if(page==='admin')draft=structuredClone(db[d]);render()},err=>{if(token!==watchId)return;loadError='서버 연결 실패: '+err.code;render()});}
